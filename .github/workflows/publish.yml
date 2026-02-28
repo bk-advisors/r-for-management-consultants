@@ -26,11 +26,18 @@ jobs:
         with:
           r-version: "4.4"
 
-      - name: Install knitr
-        run: Rscript -e 'install.packages("knitr", repos="https://cloud.r-project.org")'
+      - name: Install R packages
+        run: Rscript -e 'install.packages(c("knitr", "rmarkdown"), repos="https://cloud.r-project.org")'
 
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: "1.8.27"
+
+      - name: Print versions
+        run: |
+          quarto --version
+          Rscript -e 'packageVersion("knitr"); packageVersion("rmarkdown")'
 
       - name: Render site
         run: quarto render
